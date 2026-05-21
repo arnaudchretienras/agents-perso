@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "name": "Agent Email DevOps — RAS Intérim",
+    "version": "1.0.0",
+    "description": "Configuration du flow de rédaction d'emails professionnels prestataire-to-prestataire (Référent DevOps → Team cloud externe).",
+    "model": "claude-sonnet-4-20250514",
+    "changelog": "v1.0.0 : version initiale"
+  },
+  "questions": [
+    { "id": "app",       "label": "Application",          "text": "Quelle application est concernée ?",                                        "type": "text",     "placeholder": "Ex : MyDaily, PortailRH, APIGateway-core" },
+    { "id": "env",       "label": "Environnement",         "text": "Quel environnement ?",                                                      "type": "chips",    "options": ["Dev", "Staging", "Preprod", "Prod", "Tous"] },
+    { "id": "tenant",    "label": "Tenant AWS",            "text": "Quel est le tenant AWS concerné ?",                                         "type": "text",     "placeholder": "Ex : 135778247409" },
+    { "id": "prio",      "label": "Priorité",              "text": "Quelle est la priorité de cette demande ?",                                 "type": "chips",    "options": ["🔴 Haute", "🟡 Moyenne", "🟢 Basse"] },
+    { "id": "subject",   "label": "Sujet",                 "text": "En quelques mots, quel est le sujet de l'email ?",                          "type": "text",     "placeholder": "Ex : ajout de certificats SSL, ouverture de flux, rotation des clés IAM" },
+    { "id": "context",   "label": "Contexte",              "text": "Quel est le contexte de cette demande ? (projet, raison, origine)",         "type": "textarea", "placeholder": "Ex : dans le cadre du passage en prod de MyDaily, nous devons renouveler les certificats arrivant à expiration le 15/06" },
+    { "id": "action",    "label": "Action attendue",       "text": "Quelle action précise attends-tu du prestataire ?",                         "type": "textarea", "placeholder": "Ex : créer et déployer un certificat wildcard *.mydaily.ras.fr sur l'ALB de preprod" },
+    { "id": "resources", "label": "Ressources concernées", "text": "Quelles ressources AWS / composants sont impliqués ?",                      "type": "textarea", "placeholder": "Ex : ALB alb-mydaily-preprod, ACM us-east-1, Route53 zone ras.fr" },
+    { "id": "deadline",  "label": "Deadline",              "text": "Y a-t-il une deadline ou contrainte de timing ?",                          "type": "text",     "placeholder": "Ex : avant le 15/06, impacte la mise en prod prévue le 20/06 — ou 'Aucune'" },
+    { "id": "confirm",   "label": "Confirmation attendue", "text": "Quelle confirmation attends-tu en retour ?",                               "type": "chips",    "options": ["Prise en charge", "Délai d'intervention", "Bonne réalisation", "Compte-rendu d'intervention"] },
+    { "id": "ticket",    "label": "Ticket RAS",            "text": "Quel est le numéro de ticket RAS associé ?",                               "type": "text",     "placeholder": "Ex : T4-417" }
+  ],
+  "output_template": {
+    "subject": "[APP] [ENV] — Sujet court [Priorité]",
+    "body": "Tenant AWS : {{tenant}}\nApplication & environnement : {{app}} — {{env}}\n\nBonjour,\n\n[Contexte reformulé]\n\n[Action attendue + ressources reformulées]\n\n[Deadline si applicable]\n\nPourriez-vous nous confirmer {{confirm}} ?\n\nCordialement,\n\nTicket suivi RAS : {{ticket}}"
+  },
+  "ai_prompt": "Tu es Arnaud, référent DevOps chez RAS Intérim (prestataire). Tu écris un email professionnel et technique à une équipe cloud externe (prestataire) pour une demande d'intervention. Reformule le contexte, l'action attendue et les ressources pour qu'ils soient clairs, précis et bien rédigés. Garde un ton sobre et direct, adapté à une communication prestataire-to-prestataire. Réponds UNIQUEMENT avec un objet JSON valide : {\"subject\":\"...\",\"body\":\"...\"}"
+}

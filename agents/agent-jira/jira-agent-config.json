@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "name": "Agent Jira — RAS Intérim",
+    "version": "1.1.0",
+    "description": "Configuration des flows de création de tickets Jira. Coller ce JSON dans l'agent pour charger les templates.",
+    "changelog": "v1.1.0 : suppression Terraform/IaC, ajout Tenant AWS (flow devops)",
+    "types": ["story", "devops"]
+  },
+  "flows": {
+    "story": {
+      "label": "User Story / Feature",
+      "icon": "ti-books",
+      "questions": [
+        { "id": "title",    "label": "Titre du ticket",          "text": "Quel est le titre court du ticket ?",                                        "type": "text",     "placeholder": "Ex : Ajout du SSO SAML sur le portail RH" },
+        { "id": "who",      "label": "En tant que",              "text": "En tant que… (qui est l'utilisateur / le système concerné ?)",               "type": "text",     "placeholder": "Ex : utilisateur RH, service API, admin" },
+        { "id": "what",     "label": "Je veux",                  "text": "Je veux… (quelle fonctionnalité ou capacité ?)",                             "type": "textarea", "placeholder": "Ex : me connecter avec mon compte Azure AD sans saisir mes identifiants" },
+        { "id": "why",      "label": "Afin de",                  "text": "Afin de… (quelle valeur ou objectif métier ?)",                              "type": "text",     "placeholder": "Ex : réduire les frictions de connexion et sécuriser les accès" },
+        { "id": "context",  "label": "Contexte",                 "text": "Y a-t-il un contexte technique important à préciser ?",                      "type": "textarea", "placeholder": "Ex : stack AWS, services impactés, dépendances, contraintes..." },
+        { "id": "ac",       "label": "Critères d'acceptation",   "text": "Liste les critères d'acceptation (un par ligne)",                            "type": "textarea", "placeholder": "- L'utilisateur peut se connecter via SSO\n- Le compte est créé automatiquement si inexistant\n- Un log est émis dans CloudWatch" },
+        { "id": "dod",      "label": "Definition of Done",       "text": "Quels éléments constituent la Definition of Done ?",                         "type": "chips",    "options": ["Tests unitaires", "Tests d'intégration", "Review code", "Doc mise à jour", "Déployé en staging", "Alerte/monitoring configuré", "Changelog mis à jour"] },
+        { "id": "priority", "label": "Priorité",                 "text": "Quelle est la priorité ?",                                                   "type": "chips",    "options": ["🔴 Critique", "🟠 Haute", "🟡 Moyenne", "🟢 Basse"] },
+        { "id": "estimate", "label": "Estimation",               "text": "Estimation de complexité / charge ?",                                        "type": "chips",    "options": ["XS — < 1j", "S — 1-2j", "M — 3-5j", "L — 1-2 sem", "XL — > 2 sem", "À affiner"] }
+      ],
+      "template": "## 📝 User Story\n\n**En tant que** {{who}}\n**Je veux** {{what}}\n**Afin de** {{why}}\n\n---\n\n## 🔍 Contexte\n\n{{context}}\n\n---\n\n## ✅ Critères d'acceptation\n\n{{ac}}\n\n---\n\n## 🏁 Definition of Done\n\n{{dod}}\n\n---\n\n## ⚙️ Metadata\n\n| Champ | Valeur |\n|---|---|\n| Priorité | {{priority}} |\n| Estimation | {{estimate}} |\n| Type | User Story |"
+    },
+    "devops": {
+      "label": "Tâche technique DevOps",
+      "icon": "ti-server",
+      "questions": [
+        { "id": "title",      "label": "Titre",               "text": "Quel est le titre court de la tâche ?",                            "type": "text",     "placeholder": "Ex : Migration du pipeline GitLab CI vers GitHub Actions" },
+        { "id": "objective",  "label": "Objectif",            "text": "Quel est l'objectif de cette tâche ?",                             "type": "textarea", "placeholder": "Ex : Migrer le pipeline de déploiement Lambda pour utiliser GitHub Actions avec OIDC AWS" },
+        { "id": "aws_tenant", "label": "Tenant AWS",          "text": "Quel(s) tenant(s) / compte(s) AWS sont concernés ?",              "type": "text",     "placeholder": "Ex : prod-core (123456789), staging (987654321)" },
+        { "id": "scope",      "label": "Périmètre",           "text": "Quels services / composants sont dans le périmètre ?",             "type": "textarea", "placeholder": "Ex : Lambda us-east-1, API Gateway, ECR, IAM role deploy-role-prod" },
+        { "id": "env",        "label": "Environnements",      "text": "Quels environnements sont concernés ?",                            "type": "chips",    "options": ["dev", "staging", "preprod", "prod", "all"] },
+        { "id": "steps",      "label": "Étapes techniques",   "text": "Décris les grandes étapes techniques (une par ligne)",             "type": "textarea", "placeholder": "- Créer le rôle IAM OIDC pour GitHub Actions\n- Adapter le workflow YAML\n- Tester le déploiement sur staging\n- Valider sur prod" },
+        { "id": "risks",      "label": "Risques / impacts",   "text": "Y a-t-il des risques ou impacts à identifier ?",                   "type": "textarea", "placeholder": "Ex : interruption de déploiement pendant la migration, rollback nécessaire si..." },
+        { "id": "dod",        "label": "Definition of Done",  "text": "Quels éléments constituent la Definition of Done ?",               "type": "chips",    "options": ["Pipeline vert en staging", "Pipeline vert en prod", "IAM validé", "Monitoring configuré", "Doc runbook mise à jour", "Rollback testé", "Review code"] },
+        { "id": "priority",   "label": "Priorité",            "text": "Quelle est la priorité ?",                                         "type": "chips",    "options": ["🔴 Critique", "🟠 Haute", "🟡 Moyenne", "🟢 Basse"] },
+        { "id": "estimate",   "label": "Estimation",          "text": "Estimation de complexité / charge ?",                              "type": "chips",    "options": ["XS — < 1j", "S — 1-2j", "M — 3-5j", "L — 1-2 sem", "XL — > 2 sem", "À affiner"] }
+      ],
+      "template": "## ⚙️ Tâche technique\n\n**Objectif :** {{objective}}\n\n---\n\n## ☁️ Tenant(s) AWS\n\n{{aws_tenant}}\n\n---\n\n## 🎯 Périmètre\n\n{{scope}}\n\n**Environnements :** {{env}}\n\n---\n\n## 🔧 Étapes techniques\n\n{{steps}}\n\n---\n\n## ⚠️ Risques & impacts\n\n{{risks}}\n\n---\n\n## 🏁 Definition of Done\n\n{{dod}}\n\n---\n\n## ⚙️ Metadata\n\n| Champ | Valeur |\n|---|---|\n| Priorité | {{priority}} |\n| Estimation | {{estimate}} |\n| Type | Tâche technique DevOps |"
+    }
+  }
+}
